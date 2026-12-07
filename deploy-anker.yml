@@ -1,8 +1,8 @@
-- hosts: ohserver
+- hosts: thelinux
   vars_files: 
     - /mnt/c/Users/{{ lookup('env','USER' )}}/apikeys/mqvariables.enc
   vars:
-    srcdir: "/mnt/c/Users/{{ lookup('env','USER' )}}/OneDrive/dev/tackley/anker_integration"
+    srcdir: "/mnt/c/Users/{{ lookup('env','USER' )}}/OneDrive/dev/tackley/energy/anker_integration"
   tasks:
   - name: import variables 
     include_vars: local-vars.yml

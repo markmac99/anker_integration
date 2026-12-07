@@ -3,8 +3,8 @@ Description=Get Anker E5000 data
 After=network.target
 
 [Service]
-ExecStart=%h/src/anker-mqtt-gateway/getdata.sh
-ExecStop=/usr/bin/kill -SIGINT $(/usr/bin/pidof -x %h/anker-mqtt-gateway/getdata.sh)
+ExecStart=%h/src/energy/anker-mqtt-gateway/getdata.sh
+ExecStop=/usr/bin/kill -SIGINT $(/usr/bin/pidof -x %h/src/energy/anker-mqtt-gateway/getdata.sh)
 Restart=always
 RestartSec=5
 

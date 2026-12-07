@@ -4,17 +4,28 @@ This folder contains configuration and other files for running the anker-mqtt ga
 
 ## Setup
 
-First clone required software `anker-mqtt-gateway` and this repo `anker_integration`
+Clone  `anker-mqtt-gateway` to the host where you will run the software
 
 ``` bash
 cd $HOME/src
 git clone https://github.com/netwdev/anker-mqtt-gateway.git
+```
+
+Create a miniconda environment named `anker` and install the requirements with pip:
+
+```bash
+conda create -n anker python=3.14
+conda activate anker
+pip install -r $HOME/src/anker-mqtt-gateway/requirements.txt
+```
+
+Clone this repo `anker_integration` to where you will maintain the configuration.
+
+``` bash
 git clone https://github.com/markmac99/anker_integration.git
 ```
 
-In this repo, configure the `.env` file with your settings.
-
-Now copy the below files from this repo to `$HOME/src/anker-mqtt-gateway`:
+Copy the below files from this repo to `$HOME/src/anker-mqtt-gateway`:
 
 ``` bash
 getdata.sh
@@ -23,17 +34,9 @@ installservice.sh
 .env
 ```
 
-Create a conda runtime environment called `anker`
+Update the .env file with your Anker's IP address and the details of your MQ server.
 
-``` bash
-conda create -n anker
-```
-
-Install the requirements in the environment
-
-``` bash
-conda activate anker
-pip install -r $HOME/src/anker-mqtt-gateway/requirements.txt
+Check that `ankermq.service` points to the correct location of `getdata.sh`.
 
 Finally, install and start the service
 
