@@ -1,3 +1,5 @@
-destdir: ~/src/energy/anker-mqtt-gateway
+# note: need expanded path here as its used in subsitutions
+destdir: /home/{{ansible_user}}/src/energy/anker
+amqdir: /home/{{ansible_user}}/src/energy/anker-mqtt-gateway
 ankerip: 192.168.1.126
 

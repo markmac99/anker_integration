@@ -10,7 +10,7 @@
     copy: src={{ item.src }} dest={{ item.dest }} mode={{ item.mode }}
     with_items:
     - {src: '{{srcdir}}/.env', dest: '{{destdir}}/', mode: '644', backup: yes }
-    - {src: '{{srcdir}}/getdata.sh', dest: '{{destdir}}/', mode: '754', backup: yes }
+    - {src: '{{srcdir}}/getLiveAnkerData.sh', dest: '{{destdir}}/', mode: '754', backup: yes }
     - {src: '{{srcdir}}/ankermq.service', dest: '{{destdir}}/', mode: '644', backup: yes }
     - {src: '{{srcdir}}/installService.sh', dest: '{{destdir}}/', mode: '754', backup: yes }
 
@@ -29,9 +29,26 @@
       path: '{{destdir}}/.env'
       regexp: "MQANKERPASS"
       replace: "{{ mqankerpassword }}"
+  - name: update service file
+    ansible.builtin.replace:
+      path: '{{destdir}}/ankermq.service'
+      regexp: "DESTDIR"
+      replace: "{{destdir | expandvars }}"
+  - name: update service installer
+    ansible.builtin.replace:
+      path: '{{destdir}}/installService.sh'
+      regexp: "AMQDIR"
+      replace: "{{ amqdir | expandvars }}"
+  - name: update run script
+    ansible.builtin.replace:
+      path: '{{destdir}}/getLiveAnkerData.sh'
+      regexp: "AMQDIR"
+      replace: "{{ amqdir | expandvars }}"
 
-
-#  - name: Check requirements
-#    shell: . ~/.bashrc && conda activate $HOME/miniconda3/envs/openhabstuff && pip install -r {{destdir}}/requirements.txt
-#    args:
-#      executable: /bin/bash  
+  - name: Check requirements
+    shell: |
+      source ~/miniconda3/etc/profile.d/conda.sh 
+      conda activate anker
+      pip install -r {{amqdir |expandvars }}/requirements.txt
+    args:
+      executable: /bin/bash  
