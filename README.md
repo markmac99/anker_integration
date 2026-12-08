@@ -26,7 +26,7 @@ pip install -r $HOME/src/anker-mqtt-gateway/requirements.txt
 git clone https://github.com/markmac99/anker_integration.git
 ```
 
-* Using the Anker app, enable Modbus TCP by tapping on the `Settings` cog, then selecting `Third Party Control Settings`. Make a note of the IP address and port. 
+* Using the Anker app, enable Modbus TCP by tapping on the `Settings` cog, then selecting `Third Party Control Settings`. Make a note of the IP address and port.
 * On your MQ broker, create a user `ankergateway` and make a note of the password.
 * Edit the hidden file `.env`. and replace the placeholders `ANKERIP` `MQHOST` and `MQPASSWORD`. The port and other details should already be correct.
 * Edit `ankermq.service` and replace `DESTDIR` with the full path to `getLiveAnkerData.sh`.
